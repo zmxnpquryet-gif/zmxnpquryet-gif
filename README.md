@@ -4,7 +4,7 @@ Systems programmer and local-AI engineer based in South Korea.
 
 I work at the boundary where models meet hardware: inference engines, quantization, GPU pipelines, and Android internals. My rule is simple — if it does not exist, build it; if it is a black box, open it. I would rather understand the memory layout than trust a benchmark, and I would rather run a small model well on hardware I own than rent a large one from a cloud I do not control.
 
-Everything I ship follows the same principle: **local first, offline by default, no account, no telemetry.**
+Most of what I build leans the same way: **local first, offline by default, and no account or telemetry unless there is a good reason.**
 
 ## OffconAI
 
