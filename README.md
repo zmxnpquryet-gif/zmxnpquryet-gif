@@ -90,13 +90,13 @@ iDroid runs the iOS user space natively on Android, GPU, camera, and display plu
 | :-- | :-- |
 | [MocLG/Time-My-Galaxy](https://github.com/MocLG/Time-My-Galaxy) | [#12](https://github.com/MocLG/Time-My-Galaxy/pull/12) merged — KernelSU payload for the Galaxy S25 FE (`S731NKSS9BZH2`, kernel 6.1.157-android14-11) |
 
-## Other work
+## Other repositories
 
-- **Offline knowledge systems** — a 350 GB "digital fortress": Kiwix knowledge bases, local models, and recovery tools on one drive that keeps working with the network unplugged
-- **Android systems and security** — custom ROMs, work-profile isolation, Shizuku/APatch/KernelSU, and the root-detection mechanisms built against them
-- **Native desktop apps** — Rust with Slint, plus the Compose Multiplatform desktop workspace behind OffconAI
-- **3D / virtual pipelines** — full-body tracking, VRM and Live2D avatar tooling
-- **Smart home control** — Google Home API and local device control, on hardware I already own
+The rest of what I keep public on GitHub:
+
+- [**Ai-weather-app**](https://github.com/zmxnpquryet-gif/Ai-weather-app) · `Kotlin` `Compose` — **하늘옷장 날씨 (SkyMind Weather)**: real-time weather and air-quality data resolved into a concrete what-to-wear guide, dual-axis hourly temperature and precipitation charts, OpenStreetMap weather and air-quality overlays, and a glassmorphism home-screen widget with a morning briefing notification
+- [**local-photo-app**](https://github.com/zmxnpquryet-gif/local-photo-app) · `Python` `Tauri` `React` — **Atlas Photos**: local-first desktop photo organiser with image embeddings and custom classification, EXIF, and a Python sidecar that talks to a local SmolVLM2/llama.cpp build, so grouping and tagging keep working with the network off
+- [**photoanalyzer**](https://github.com/zmxnpquryet-gif/photoanalyzer) · `Python` `PySide6` `OpenCV` — desktop lens and metadata inspector: pulls EXIF out of a folder of photographs, scores sharpness and chromatic aberration per image, and charts focal-length, sharpness, and CA distribution
 
 ## Interests
 
