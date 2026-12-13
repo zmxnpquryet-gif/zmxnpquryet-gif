@@ -30,7 +30,7 @@ Most of what I build leans the same way: **local first, offline by default, and 
 
 Cloud AI clients assume a connection, an account, and a subscription. OffconAI assumes none of those. Models, prompts, conversations, document indexes, and voice all stay on the device, and network access is something you turn on deliberately — to download a model, reach an MCP server, or expose a local API — never something that happens behind your back.
 
-| | |
+| Area | Detail |
 | :-- | :-- |
 | **Inference** | Four desktop engines — llama.cpp GGUF, original **Strata** MoE builds, **PolyStrata** MoE builds, and **vLLM** FP8/AWQ checkpoints — plus LiteRT-LM bundles on Android, with explicit CPU fallback when the hardware cannot prove an acceleration path |
 | **Model catalog** | 8 curated models on Android, 16 one-click entries on desktop; bring your own model by URL, mirror, Hugging Face repository, or local file |
@@ -46,58 +46,40 @@ Cloud AI clients assume a connection, an account, and a subscription. OffconAI a
 
 iDroid runs the iOS user space natively on Android, GPU, camera, and display plumbing included. **20 pull requests of mine are merged there** — all landed between December 10 and 13, 2026 — and they are mostly memory, pipeline, and frame-pacing plumbing rather than surface fixes.
 
-| PR | Change | Area |
+| PR | Area | Change |
 | :-- | :-- | :-- |
-| [#111](https://github.com/tiann/iDroid/pull/111) | avoid a 64 KiB heap allocation per GPU IPC reply in `exchange()` | kernel |
-| [#110](https://github.com/tiann/iDroid/pull/110) | split `Host::changed_` CV to eliminate the WaitCompletions thundering herd | GPU |
-| [#73](https://github.com/tiann/iDroid/pull/73) | cache `HEAP_TEXTURE_SIZE_AND_ALIGN` queries in `gpu-host` | GPU |
-| [#600](https://github.com/tiann/iDroid/pull/600) | defer compute pipeline Vulkan creation to first dispatch (large RSS reduction) | GPU |
-| [#513](https://github.com/tiann/iDroid/pull/513) | ADPF hint sessions and P-core placement for display and render threads | app · GPU |
-| [#71](https://github.com/tiann/iDroid/pull/71) | restore the iOS refresh-rate request across the surface lifecycle | display |
+| [#111](https://github.com/tiann/iDroid/pull/111) | kernel | avoid a 64 KiB heap allocation per GPU IPC reply in `exchange()` |
+| [#110](https://github.com/tiann/iDroid/pull/110) | GPU | split `Host::changed_` CV to eliminate the WaitCompletions thundering herd |
+| [#73](https://github.com/tiann/iDroid/pull/73) | GPU | cache `HEAP_TEXTURE_SIZE_AND_ALIGN` queries in `gpu-host` |
+| [#600](https://github.com/tiann/iDroid/pull/600) | GPU | defer compute pipeline Vulkan creation to first dispatch (large RSS reduction) |
+| [#513](https://github.com/tiann/iDroid/pull/513) | app · GPU | ADPF hint sessions and P-core placement for display and render threads |
+| [#71](https://github.com/tiann/iDroid/pull/71) | display | restore the iOS refresh-rate request across the surface lifecycle |
 
 <details>
 <summary><b>All 20 merged pull requests, by area</b></summary>
 
-**Kernel &amp; memory**
-
-| PR | Change |
-| :-- | :-- |
-| [#111](https://github.com/tiann/iDroid/pull/111) | avoid 64 KiB heap allocation per GPU IPC reply in `exchange()` |
-| [#508](https://github.com/tiann/iDroid/pull/508) | shed guest processes under host memory pressure (jetsam) |
-| [#511](https://github.com/tiann/iDroid/pull/511) | relaxed ordering for diagnostic `Lock::owner_` stores |
-| [#1050](https://github.com/tiann/iDroid/pull/1050) | serve lossless-compressed IOSurface formats as linear |
-| [#1282](https://github.com/tiann/iDroid/pull/1282) | report host ARM features in `hw.optional` sysctls |
-
-**GPU &amp; rendering**
-
-| PR | Change |
-| :-- | :-- |
-| [#73](https://github.com/tiann/iDroid/pull/73) | cache `HEAP_TEXTURE_SIZE_AND_ALIGN` queries in `gpu-host` |
-| [#110](https://github.com/tiann/iDroid/pull/110) | split `Host::changed_` CV to eliminate the WaitCompletions thundering herd |
-| [#510](https://github.com/tiann/iDroid/pull/510) | cache refused pipeline creates (cameracaptured retry spin) |
-| [#513](https://github.com/tiann/iDroid/pull/513) | ADPF hint sessions and P-core placement for display/render threads |
-| [#600](https://github.com/tiann/iDroid/pull/600) | defer compute pipeline Vulkan creation to first dispatch on Android |
-| [#1047](https://github.com/tiann/iDroid/pull/1047) | cap the frame hint session at 32 threads |
-
-**Camera, sensors &amp; display**
-
-| PR | Change |
-| :-- | :-- |
-| [#71](https://github.com/tiann/iDroid/pull/71) | restore the iOS refresh-rate request across the surface lifecycle |
-| [#601](https://github.com/tiann/iDroid/pull/601) | trim D27 camera memory pools and unused ISP effects |
-| [#907](https://github.com/tiann/iDroid/pull/907) | reuse the preview stream for stills on 8 GB devices |
-| [#1238](https://github.com/tiann/iDroid/pull/1238) | remap motion sensor axes to the current display rotation |
-
-**System, haptics, storage &amp; networking**
-
-| PR | Change |
-| :-- | :-- |
-| [#1051](https://github.com/tiann/iDroid/pull/1051) | fall back to the app's DNS servers when the resolver socket fails |
-| [#1052](https://github.com/tiann/iDroid/pull/1052) | publish the default network's DNS servers beside `network-v4` |
-| [#1234](https://github.com/tiann/iDroid/pull/1234) | fsync atomic writes and rebuild a corrupt registry or launchd cache |
-| [#1236](https://github.com/tiann/iDroid/pull/1236) | deduplicate ring/silent switch events and sync the ringer before connect |
-| [#1252](https://github.com/tiann/iDroid/pull/1252) | drain pre-Home-Screen haptic records instead of discarding the connection |
-
+| PR | Area | Change |
+| :-- | :-- | :-- |
+| [#111](https://github.com/tiann/iDroid/pull/111) | kernel | avoid 64 KiB heap allocation per GPU IPC reply in `exchange()` |
+| [#508](https://github.com/tiann/iDroid/pull/508) | kernel | shed guest processes under host memory pressure (jetsam) |
+| [#511](https://github.com/tiann/iDroid/pull/511) | kernel | relaxed ordering for diagnostic `Lock::owner_` stores |
+| [#1050](https://github.com/tiann/iDroid/pull/1050) | kernel | serve lossless-compressed IOSurface formats as linear |
+| [#1282](https://github.com/tiann/iDroid/pull/1282) | kernel | report host ARM features in `hw.optional` sysctls |
+| [#73](https://github.com/tiann/iDroid/pull/73) | GPU | cache `HEAP_TEXTURE_SIZE_AND_ALIGN` queries in `gpu-host` |
+| [#110](https://github.com/tiann/iDroid/pull/110) | GPU | split `Host::changed_` CV to eliminate the WaitCompletions thundering herd |
+| [#510](https://github.com/tiann/iDroid/pull/510) | GPU | cache refused pipeline creates (cameracaptured retry spin) |
+| [#513](https://github.com/tiann/iDroid/pull/513) | app · GPU | ADPF hint sessions and P-core placement for display/render threads |
+| [#600](https://github.com/tiann/iDroid/pull/600) | GPU | defer compute pipeline Vulkan creation to first dispatch on Android |
+| [#1047](https://github.com/tiann/iDroid/pull/1047) | GPU | cap the frame hint session at 32 threads |
+| [#71](https://github.com/tiann/iDroid/pull/71) | display | restore the iOS refresh-rate request across the surface lifecycle |
+| [#601](https://github.com/tiann/iDroid/pull/601) | camera | trim D27 camera memory pools and unused ISP effects |
+| [#907](https://github.com/tiann/iDroid/pull/907) | camera | reuse the preview stream for stills on 8 GB devices |
+| [#1238](https://github.com/tiann/iDroid/pull/1238) | sensors | remap motion sensor axes to the current display rotation |
+| [#1051](https://github.com/tiann/iDroid/pull/1051) | networking | fall back to the app's DNS servers when the resolver socket fails |
+| [#1052](https://github.com/tiann/iDroid/pull/1052) | networking | publish the default network's DNS servers beside `network-v4` |
+| [#1234](https://github.com/tiann/iDroid/pull/1234) | storage | fsync atomic writes and rebuild a corrupt registry or launchd cache |
+| [#1236](https://github.com/tiann/iDroid/pull/1236) | haptics | deduplicate ring/silent switch events and sync the ringer before connect |
+| [#1252](https://github.com/tiann/iDroid/pull/1252) | haptics | drain pre-Home-Screen haptic records instead of discarding the connection |
 </details>
 
 **In review:** [#943](https://github.com/tiann/iDroid/pull/943) coherent tile-image shader blends without rasterization order · [#1280](https://github.com/tiann/iDroid/pull/1280) host big.LITTLE perflevels in `hw.perflevel` sysctls
