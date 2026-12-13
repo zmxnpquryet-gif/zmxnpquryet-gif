@@ -27,7 +27,7 @@ Apache-2.0. Android 7.0+ and desktop (Windows/Linux).
 
 ### [tiann/iDroid](https://github.com/tiann/iDroid)
 
-Android container infrastructure — running Android apps in a container with GPU, camera, and display plumbing. My merged work there is mostly memory and pipeline plumbing:
+Running the iOS user space natively on Android — GPU, camera, and display plumbing included. My merged work there is mostly memory and pipeline plumbing:
 
 | PR | What it does |
 |---|---|
@@ -36,9 +36,13 @@ Android container infrastructure — running Android apps in a container with GP
 | [#508](https://github.com/tiann/iDroid/pull/508) | Jetsam / memory-pressure handling |
 | [#510](https://github.com/tiann/iDroid/pull/510) | Camera capture GPU pipeline separation |
 | [#511](https://github.com/tiann/iDroid/pull/511) | Lock owner relaxed ordering |
+| [#513](https://github.com/tiann/iDroid/pull/513) | ADPF PerformanceHintSession and P-core placement |
 | [#600](https://github.com/tiann/iDroid/pull/600) | Compute pipeline Vulkan creation deferral (large RSS reduction) |
+| [#601](https://github.com/tiann/iDroid/pull/601) | Camera memory pools trimmed, unused ISP effects off |
+| [#907](https://github.com/tiann/iDroid/pull/907) | Camera stills reuse the preview stream on 8 GB devices |
+| [#1047](https://github.com/tiann/iDroid/pull/1047) | Frame hint session capped at 32 threads |
 
-In review: #512 (big.LITTLE perflevels / QoS mapping), #513 (ADPF PerformanceHintSession), #601 (camera pool reduction).
+In review: #512 (big.LITTLE perflevels / QoS mapping), #943 (feedback-loop shader blends), #1050 (lossless-compressed IOSurface formats), #1051/#1052 (DNS fallback), #1054/#1055 (CLAT networking).
 
 ## Other work
 
